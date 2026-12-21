@@ -21,10 +21,22 @@ if(!(Test-Path -LiteralPath $compiler)){
   foreach($mirror in $mirrors){
     if($valid){break}
     try{
-      Invoke-WebRequest $mirror -OutFile $zip -UseBasicParsing -TimeoutSec 90
+      if(Get-Command curl.exe -ErrorAction SilentlyContinue){
+        & curl.exe --fail --location --silent --show-error --retry 2 --connect-timeout 20 --max-time 90 --output $zip $mirror
+        if($LASTEXITCODE){throw 'Native downloader failed'}
+      }else{
+        Invoke-WebRequest $mirror -OutFile $zip -UseBasicParsing -TimeoutSec 90 -UserAgent 'Tuhe-Build/1.0'
+      }
       $actual=(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
       $valid=$actual -eq $expected
-      if(!$valid){Write-Warning "Mirror returned an invalid archive, SHA256 $actual. Trying another official mirror."}
+      if(!$valid){
+        $bytes=[IO.File]::ReadAllBytes($zip)
+        Write-Warning "Mirror returned $($bytes.Length) bytes with SHA256 $actual. Trying another official mirror."
+        if($env:GITHUB_ACTIONS -eq 'true'){
+          $preview=[Text.Encoding]::UTF8.GetString($bytes,0,[Math]::Min(200,$bytes.Length))
+          Write-Output "Unexpected download response prefix $preview"
+        }
+      }
     }catch{Write-Warning "NSIS mirror unavailable. Trying another official mirror."}
   }
   if(!$valid){throw 'Unable to obtain the pinned NSIS archive from official mirrors'}

@@ -83,7 +83,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-        run: |
-          $version=(Get-Content VERSION -Raw).Trim()
-          gh release create "v$version" ./release/* --verify-tag --title "图合 $version" --notes-file "docs/releases/v$version.md" --latest
-          if($LASTEXITCODE){throw 'GitHub release creation failed'}
+        run: .\scripts\publish-release.ps1

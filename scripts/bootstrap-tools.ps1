@@ -9,11 +9,25 @@ $destination="$cache/nsis"
 $compiler="$destination/nsis-$version/makensis.exe"
 if(!(Test-Path -LiteralPath $compiler)){
   [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
-  if(!(Test-Path -LiteralPath $zip)){
-    Invoke-WebRequest "https://downloads.sourceforge.net/project/nsis/NSIS%203/$version/nsis-$version.zip" -OutFile $zip -UseBasicParsing
-  }
   $expected='c7d27f780ddb6cffb4730138cd1591e841f4b7edb155856901cdf5f214394fa1'
-  if((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected){throw 'NSIS archive checksum mismatch'}
+  $valid=(Test-Path -LiteralPath $zip) -and (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant() -eq $expected
+  $mirrors=@(
+    "https://downloads.sourceforge.net/project/nsis/NSIS%203/$version/nsis-$version.zip",
+    "https://master.dl.sourceforge.net/project/nsis/NSIS%203/$version/nsis-$version.zip?viasf=1",
+    "https://netix.dl.sourceforge.net/project/nsis/NSIS%203/$version/nsis-$version.zip",
+    "https://phoenixnap.dl.sourceforge.net/project/nsis/NSIS%203/$version/nsis-$version.zip",
+    "https://pilotfiber.dl.sourceforge.net/project/nsis/NSIS%203/$version/nsis-$version.zip"
+  )
+  foreach($mirror in $mirrors){
+    if($valid){break}
+    try{
+      Invoke-WebRequest $mirror -OutFile $zip -UseBasicParsing -TimeoutSec 90
+      $actual=(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+      $valid=$actual -eq $expected
+      if(!$valid){Write-Warning "Mirror returned an invalid archive, SHA256 $actual. Trying another official mirror."}
+    }catch{Write-Warning "NSIS mirror unavailable. Trying another official mirror."}
+  }
+  if(!$valid){throw 'Unable to obtain the pinned NSIS archive from official mirrors'}
   Add-Type -AssemblyName System.IO.Compression.FileSystem
   [IO.Compression.ZipFile]::ExtractToDirectory($zip,$destination)
 }

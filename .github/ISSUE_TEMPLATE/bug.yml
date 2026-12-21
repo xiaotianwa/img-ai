@@ -1,0 +1,28 @@
+name: 问题反馈
+description: 提供复现步骤，帮助改进图合
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: 请勿上传密钥、凭据文件或无权分享的个人素材。服务商错误回显也可能包含敏感信息。
+  - type: input
+    id: version
+    attributes:
+      label: 应用版本和 Windows 版本
+      placeholder: 图合 1.0.0，Windows 11 x64
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤与预期结果
+      description: 说明使用的功能、渠道类型和模型名称，无需提供密钥。
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果与脱敏截图
+      description: 请遮盖密钥、私人 URL 和个人图片。
+    validations:
+      required: true

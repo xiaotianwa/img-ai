@@ -1,0 +1,36 @@
+# Local build outputs, dependencies and test data
+/.cache/
+/artifacts/
+/dist/
+/build/
+**/bin/
+**/obj/
+**/profile/
+**/Web/
+**/out/
+*.user
+*.suo
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+*.bin
+credentials*
+local.settings.json
+
+# Generated distributables are attached to Releases
+*.zip
+*.nupkg
+*.exe
+*.dll
+*.tuhe

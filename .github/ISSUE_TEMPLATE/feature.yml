@@ -1,0 +1,15 @@
+name: 功能建议
+description: 描述你的创作场景和希望改善的操作
+title: "[建议] "
+body:
+  - type: textarea
+    id: use
+    attributes:
+      label: 使用场景与目标
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望的操作方式与参考
+      description: 可提供有权分享的参考图片。

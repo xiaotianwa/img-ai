@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'">
+<title>图合 · 工作台</title>
+<link rel="icon" href="assets/icons/app-icon.png" type="image/png">
+<link rel="stylesheet" href="styles/app.css">
+<link rel="stylesheet" href="styles/onboarding.css">
+</head>
+<body>
+<header>
+  <div class="brand" title="图合 Studio">
+    <img src="assets/icons/app-icon.png" width="44" height="44" alt="图合" draggable="false">
+  </div>
+  <nav aria-label="主导航">
+    <button id="free" aria-current="page" data-i="spark" title="纯文生图与参考图生图" aria-label="自由生图">生图</button>
+    <button id="home" data-i="studio" title="模板排版与图片合成">合成</button>
+    <button id="lib" data-i="grid">模板</button>
+    <button id="queue" data-i="list">批量</button>
+    <button id="history" data-i="time">记录</button>
+  </nav>
+  <div class="grow"></div>
+  <button id="theme" aria-label="切换主题"></button>
+  <button id="guide" data-i="help">帮助</button>
+  <button id="api" data-i="gear">API</button>
+</header>
+<main id="certificate" hidden>
+  <div id="tools" class="row"></div>
+  <article aria-label="创作画布">
+    <div id="stage" tabindex="0" aria-label="画布预览">
+      <div id="sheet"><canvas id="view" role="img" aria-label="合成预览"></canvas><div id="boxes"></div></div>
+    </div>
+    <div class="dock"><div id="pager" class="row"></div></div>
+    <div id="composer"></div>
+  </article>
+  <div class="panel">
+    <aside id="side" aria-label="创作面板"></aside>
+    <footer id="foot"></footer>
+  </div>
+</main>
+<div id="freeStudio" hidden role="main" aria-label="自由生图"></div>
+<dialog aria-labelledby="dialogTitle">
+  <div class="row heading"><h2 class="grow" id="dialogTitle"></h2><button id="closeDialog" aria-label="关闭" class="bare" data-i="close"></button></div>
+  <div id="modal"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="scripts/art.js"></script><script src="scripts/core.js"></script><script src="scripts/app.js"></script><script src="scripts/gallery.js"></script><script src="scripts/creative.js"></script><script src="scripts/free.js"></script><script src="scripts/onboarding.js"></script>
+</body></html>

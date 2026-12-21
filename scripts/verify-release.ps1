@@ -5,6 +5,10 @@ $version=(Get-Content "$root/VERSION" -Raw).Trim()
 $app=[IO.Path]::GetFullPath("$root/artifacts/Release/app")
 $release=[IO.Path]::GetFullPath("$root/artifacts/packages")
 $expected=@("Tuhe-$version-Setup-x64.exe","Tuhe-$version-Windows-x64.zip",'SHA256SUMS.txt')
+foreach($source in Get-ChildItem "$root/src" -Recurse -File){
+  & git -C $root ls-files --error-unmatch -- $source.FullName *> $null
+  if($LASTEXITCODE){throw "Source file is missing from Git $($source.FullName)"}
+}
 foreach($name in $expected){if(!(Test-Path -LiteralPath "$release/$name")){throw "Missing release asset $name"}}
 foreach($entry in Get-Content "$release/SHA256SUMS.txt"){
   if($entry -notmatch '^([a-f0-9]{64})  ([^/\\]+)$'){throw 'Invalid SHA256SUMS format'}

@@ -25,7 +25,7 @@ Desktop.ini
 *.pem
 *.key
 *.bin
-credentials*
+/credentials*
 local.settings.json
 
 # Generated distributables are attached to Releases
